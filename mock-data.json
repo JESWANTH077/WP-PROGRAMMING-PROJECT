@@ -1,0 +1,23 @@
+[
+  {
+    "store": "Amazon",
+    "name": "Wireless Headphones",
+    "price": "2499",
+    "image": "https://via.placeholder.com/300x200?text=Amazon+Wireless+Headphones",
+    "link": "https://amazon.in/example-product"
+  },
+  {
+    "store": "Flipkart",
+    "name": "Wireless Headphones",
+    "price": "2399",
+    "image": "https://via.placeholder.com/300x200?text=Flipkart+Wireless+Headphones",
+    "link": "https://flipkart.com/example-product"
+  },
+  {
+    "store": "eBay",
+    "name": "Wireless Headphones",
+    "price": "2599",
+    "image": "https://via.placeholder.com/300x200?text=eBay+Wireless+Headphones",
+    "link": "https://ebay.com/example-product"
+  }
+]

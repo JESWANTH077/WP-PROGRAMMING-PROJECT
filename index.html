@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Shopping Price Comparison</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Online Shopping Price Comparison</h1>
+    <form id="searchForm">
+      <input type="text" id="productName" placeholder="Enter product name..." required>
+      <button type="submit">Compare Prices</button>
+    </form>
+    <div id="status"></div>
+    <div id="results"></div>
+  </div>
+
+  <script>
+    document.getElementById('searchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const query = document.getElementById('productName').value.trim();
+      const statusDiv = document.getElementById('status');
+      const resultsDiv = document.getElementById('results');
+      statusDiv.textContent = 'Fetching data…';
+      resultsDiv.innerHTML = '';
+      fetch('compare.php?query=' + encodeURIComponent(query))
+        .then(resp => {
+          if (!resp.ok) throw new Error('HTTP error: ' + resp.status);
+          return resp.json();
+        })
+        .then(data => {
+          statusDiv.textContent = '';
+          if (!Array.isArray(data) || data.length === 0) {
+            resultsDiv.innerHTML = '<p>No products found.</p>';
+            return;
+          }
+          // sort by price numeric
+          data.sort((a,b) => parseFloat(a.price) - parseFloat(b.price));
+          let html = '';
+          data.forEach(item => {
+            html += `
+              <div class="card">
+                <img src="${item.image}" alt="${item.name}">
+                <h3>${item.store}</h3>
+                <p>${item.name}</p>
+                <p><strong>₹${item.price}</strong></p>
+                <a href="${item.link}" target="_blank">Buy Now</a>
+              </div>
+            `;
+          });
+          resultsDiv.innerHTML = html;
+        })
+        .catch(err => {
+          statusDiv.textContent = 'Error fetching data.';
+          resultsDiv.innerHTML = `<pre>${err.message}</pre>`;
+        });
+    });
+  </script>
+
+</body>
+</html>
